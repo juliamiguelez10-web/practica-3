@@ -101,13 +101,46 @@ bool createIndex(const char * indexName){
 
 bool findKey(const char * book_id, const char * indexName, int * nodeIDOrDataOffset){
     FILE *f = NULL;
+    Node n;
+    int currentID = NO_DELETED_REGISTERS;
+    int lastID = NO_DELETED_REGISTERS;
+
+    int cmp;
+
+    if(book_id == NULL || indexName == NULL || nodeIDOrDataOffset == NULL){
+        return false;
+    }
+
     f= fopen(indexName, "rb");
     if(f == NULL){
         return false;
     }
 
+    if(fread(&currentID, sizeof(int), 1, f) !=1 || currentID == NO_DELETED_REGISTERS){
+        *nodeIDOrDataOffset = NO_DELETED_REGISTERS;
+        fclose(f);
+        return false;
+    }
 
+    while(currentID != NO_DELETED_REGISTERS){
+        lastID = currentID;
+        if(fseek(f, (long)INDEX_HEADER_SIZE + (long)currentID * (long)sizeof(Node), SEEK_SET) !=0 ||fread(&n, sizeof(Node), 1, f) !=1){
+            fclose(f);
+            return false;
+        }
 
+        cmp= strncmp(book_id, n.book_id, PK_SIZE);
+        if(cmp == 0){
+            *nodeIDOrDataOffset = n.offset;
+            fclose(f);
+            return true;
+        }else if(cmp < 0){
+            currentID = n.left;
+        }else{
+            currentID = n.right;
+        }
+    }
+    *nodeIDOrDataOffset = lastID;
 
     fclose(f);
     return false;
