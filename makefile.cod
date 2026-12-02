@@ -1,5 +1,6 @@
 CC = gcc -g
 CFLAGS = -Wall -Wextra -pedantic -ansi
+
 HEADERS = utils.h
 
 EXE = app

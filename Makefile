@@ -9,17 +9,17 @@ EXE = tester
 OBJ = $(EXE).o utils.o checkUtils.o checkCreateTable.o checkReplaceExtensionByIdx.o \
 checkCreateIndex.o checkPrint.o checkFindKey.o checkAddIndexEntry.o
 
-all : $(EXE)
+all: $(EXE)
 
 %.o: %.c $(HEADERS)
-	@echo Compiling $<...
-	$(CC) $(CFLAGS) -c -o $@ $<
+		@echo Compiling $<...
+		$(CC) $(CFLAGS) -c -o $@ $<
 
 $(EXE): $(OBJ)
-	$(CC) -o $(EXE) $(OBJ) $(LDLIBS)
+		$(CC) -o $(EXE) $(OBJ) $(LDLIBS)
 
 clean :
-	rm -f *.o core $(EXE)
+		rm -f *.o core $(EXE)
 
 
 
