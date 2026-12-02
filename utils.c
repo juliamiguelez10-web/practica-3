@@ -321,25 +321,6 @@ bool addIndexEntry(char * book_id, int bookOffset, const char * indexName){
 
 }
 
-void printTree(size_t level, const char * indexName){
-    FILE *f = NULL;
-    int root = NO_DELETED_REGISTERS;
-
-    if(indexName == NULL){
-        return;
-    }
-
-    f = fopen(indexName, "rb");
-    if ( f == NULL){
-        return;
-    }
-
-    if(fread(&root, sizeof(int), 1, f) == 1 && root != NO_DELETED_REGISTERS){
-        printTreeRec(f, root, 0, level, ' ');
-    }
-
-    fclose(f);
-}
 
 void printTreeRec(FILE *f, int nodeId, size_t depth, size_t maxLevel, char branch){
     Node n;
@@ -375,5 +356,22 @@ void printTreeRec(FILE *f, int nodeId, size_t depth, size_t maxLevel, char branc
     }
 }
 
+void printTree(size_t level, const char * indexName){
+    FILE *f = NULL;
+    int root = NO_DELETED_REGISTERS;
 
+    if(indexName == NULL){
+        return;
+    }
 
+    f = fopen(indexName, "rb");
+    if ( f == NULL){
+        return;
+    }
+
+    if(fread(&root, sizeof(int), 1, f) == 1 && root != NO_DELETED_REGISTERS){
+        printTreeRec(f, root, 0, level, ' ');
+    }
+
+    fclose(f);
+}

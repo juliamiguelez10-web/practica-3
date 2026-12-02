@@ -1,0 +1,21 @@
+CC = gcc -g
+CFLAGS = -Wall -Wextra -pedantic -ansi
+HEADERS = utils.h
+
+EXE = app
+OBJ = main.o utils.o
+
+all: $(EXE)
+
+%.o: %.c $(HEADERS)
+	@echo Compiling $<...
+	$(CC) $(CFLAGS) -c -o $@ $<
+
+$(EXE): $(OBJ)
+	$(CC) -o $(EXE) $(OBJ)
+
+run: $(EXE)
+	./$(EXE)
+
+clean:
+	rm -f *.o core $(EXE)
