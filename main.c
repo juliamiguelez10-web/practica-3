@@ -11,7 +11,7 @@ static int showMenu(void){
     char buf[32];
     int choice = 0;
 
-    printf("Menu Base de Datos: ");
+    printf("Menu Base de Datos: \n");
     printf("1. Use\n");
     printf("2. Insert\n");
     printf("3. Print\n");
